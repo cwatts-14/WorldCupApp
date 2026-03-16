@@ -1,0 +1,146 @@
+/* ============================================================
+   App Shell — persistent nav header + layout
+   ============================================================ */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- Header ---------------------------------------------- */
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.shell-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Logo */
+.shell-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.shell-logo:hover { color: var(--text); }
+
+.shell-logo-icon {
+  font-size: 1.3rem;
+}
+
+.shell-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.shell-logo-year {
+  color: var(--green);
+}
+
+/* Nav links */
+.shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.shell-nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+  letter-spacing: 0.03em;
+}
+
+.shell-nav-link:hover {
+  color: var(--text);
+  background: var(--bg-3);
+}
+
+.shell-nav-link--active {
+  color: var(--green) !important;
+  background: rgba(0, 166, 81, 0.1) !important;
+}
+
+/* User area */
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.shell-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--green);
+}
+
+.shell-username {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Main content ---------------------------------------- */
+.shell-main {
+  flex: 1;
+  width: 100%;
+}
+
+/* ---- Footer ---------------------------------------------- */
+.shell-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  background: var(--bg-2);
+}
+
+.shell-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---- Responsive ------------------------------------------ */
+@media (max-width: 600px) {
+  .shell-username { display: none; }
+  .shell-header-inner { gap: 1rem; }
+}
